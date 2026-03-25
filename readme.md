@@ -2,11 +2,11 @@
 
 A cellular automata simulation with arcade play.
 
-**[Play it in your browser now!](https://pixelguy14.github.io/slime_spread/)**
+**[Play it in your browser now!](https://pixelguy14.github.io/slime_spreader/)**
 
 ## Quick Start
 To play the game immediately:
-1. Download the latest [Release](https://github.com/pixelguy14/slime_spread/releases).
+1. Download the latest [Release in github](https://github.com/pixelguy14/slime_spreader/releases) [Release in codeberg](https://codeberg.org/pixelguy14/slime_spreader/releases)
 2. Ensure the `assets/` folder is in the same directory as the executable.
 3. Run `./slime_spreader`.
 
@@ -24,8 +24,8 @@ To play the game immediately:
 ### Clone the Repository
 This project uses Git Submodules for dependencies (Raylib, Raygui). You **must** clone it recursively:
 ```bash
-git clone --recursive https://github.com/pixelguy14/slime_spread.git
-cd slime_spread
+git clone --recursive https://github.com/pixelguy14/slime_spreader.git
+cd slime_spreader
 ```
 *(If you already cloned normally, run `git submodule update --init --recursive`)*
 

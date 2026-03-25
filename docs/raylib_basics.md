@@ -88,3 +88,19 @@ CloseWindow();
 Data (the Grid) acts as the "Source of Truth" and the Systems (Movement, Simulation, UI) act as "Visitors" that simply read or modify that data. This is the secret to stable game engines.
 
 The recommended docstrings are Doxygen style.
+
+Setting on github for the URL:
+
+Go to the repository on GitHub.
+Go to Settings > Pages.
+Under Build and deployment, change the Source drop-down from "Deploy from a branch" to "GitHub Actions".
+
+the deploy.yml does the following:
+It spins up the Ubuntu server and checks out the code
+It runs the setup_emsdk.sh script to get the compiler.
+It compiles the Web version of Raylib and the slime spread game.
+It takes the dist_web/ folder and zips it into a temporary GitHub Artifact.
+
+It explicitly waits for the build job to finish using needs: build.
+It assumes the special environment: github-pages context.
+It downloads the zipped Artifact from the first job and securely publishes it directly to the pixelguy14.github.io URL.
