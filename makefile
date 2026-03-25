@@ -64,7 +64,7 @@ web:
 	# We use -DPLATFORM_WEB so the code knows to use the Emscripten loop
 	$(EMCC) $(SOURCES) -o dist_web/index.html \
 		-Iinclude -Iinclude/raylib/src -Iinclude/raygui/src \
-		-Linclude/raylib/src -lraylib \
+		include/raylib/src/libraylib.web.a \
 		-s USE_GLFW=3 -s ASYNCIFY -DPLATFORM_WEB \
 		--preload-file assets \
 		-O3 \
