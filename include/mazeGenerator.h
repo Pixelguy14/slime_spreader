@@ -3,6 +3,6 @@
 
 #include "slimeTools.h"
 
-void generate_maze(Tile grid[GRID_SIZE * GRID_SIZE]);
+void generate_maze(CellularWorld &world);
 
 #endif

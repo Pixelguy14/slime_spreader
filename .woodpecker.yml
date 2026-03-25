@@ -1,0 +1,24 @@
+kind: pipeline
+name: deploy-slime-spreader
+
+steps:
+  build:
+    image: emscripten/emsdk:latest # Use a pre-configured Emscripten image
+    commands:
+      - git submodule update --init --recursive
+      - make libs_web
+      - make web
+      # Ensure your 'make web' puts output in a folder, e.g., 'dist_web'
+
+  deploy:
+    image: appleboy/drone-git-push
+    settings:
+      branch: pages
+      remote: git@codeberg.org:yourusername/slime-spreader.git
+      force: true
+      commit: true
+      commit_message: "Deploy Slime Spreader to Codeberg Pages"
+      path: dist_web
+    when:
+      branch: main
+      event: push

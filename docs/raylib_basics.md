@@ -34,6 +34,49 @@ make
 ./slime_spreader
 ```
 
+### raygui installation
+```bash
+git clone https://github.com/raysan5/raygui.git
+```
+
+### emscripten (WASM) installation:
+#### Linux (Debian/Ubuntu)
+```bash
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install latest
+./emsdk activate latest
+source ./emsdk_env.sh
+```
+
+#### macOS (Homebrew)
+```bash
+brew install emscripten
+```
+
+#### Windows (PowerShell)
+```powershell
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+.\emsdk.bat install latest
+.\emsdk.bat activate latest
+.\emsdk_env.ps1
+```
+
+### Portability & The Double-Loop
+To support both the Desktop and the Web, the game uses a **Double-Loop architecture**:
+1. **Desktop**: Uses a standard `while(!WindowShouldClose())` loop.
+2. **Web (WASM)**: Uses `emscripten_set_main_loop()`. This is because the browser must control when each frame is drawn.
+
+The core logic is kept in a separate function called `UpdateDrawFrame()`. Both loops call this same function, ensuring identical behavior across platforms.
+
+### Build Targets (Makefile)
+*   `make package`: Bundles the game for desktop. Optimizes code and strips debug symbols for a smaller download.
+*   `make web`: Compiles for the browser. Bakes all files in `assets/` into the build so they can be loaded instantly.
+
+---
+
+
 ```cpp
 // Load the image into RAM, then convert to Texture in VRAM
 Texture2D slimeTex = LoadTexture("assets/sprites/slime.png");
@@ -41,3 +84,7 @@ DrawTexture(slimeTex, x * TILE_SIZE, y * TILE_SIZE, WHITE); // puts the slime at
 UnloadTexture(slimeTex);
 CloseWindow();
 ```
+
+Data (the Grid) acts as the "Source of Truth" and the Systems (Movement, Simulation, UI) act as "Visitors" that simply read or modify that data. This is the secret to stable game engines.
+
+The recommended docstrings are Doxygen style.

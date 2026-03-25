@@ -19,10 +19,30 @@ enum class TileState {
   WEAK_WALL     // breakable / can be turned into source slime
 };
 
-enum class AreaType {
-  NONE,
-  ROOM,
-  CORRIDOR
+enum class AreaType { NONE, ROOM, CORRIDOR };
+
+struct Tile {
+  TileState state;
+  float slimeDecayTimer; // Essential for the "Every 1 second" load
+  AreaType area;
+};
+
+// --- NEW ENCAPSULATION ---
+
+struct CellularWorld {
+  Tile grid[GRID_SIZE * GRID_SIZE];
+  bool isDirty = true; // For RenderTexture optimization
+
+  inline int GetIndex(int x, int y) const { return y * GRID_SIZE + x; }
+  inline bool IsValid(int x, int y) const {
+    return x >= 0 && x < GRID_SIZE && y >= 0 && y < GRID_SIZE;
+  }
+};
+
+struct SimulationState {
+  double lastUpdateTime = 0.0;
+  float tickRate = 1.0f; // Seconds per tick
+  bool isPaused = false;
 };
 
 struct Player {
@@ -36,12 +56,6 @@ struct Player {
   float waterLevel = 100.0f;
   float sprayTimer = 0.0f;  // Timer for spraying
   float sprayDelay = 0.05f; // Emit every 0.05s
-};
-
-struct Tile {
-  TileState state;
-  float slimeDecayTimer; // Essential for the "Every 1 second" load
-  AreaType area;
 };
 
 #endif

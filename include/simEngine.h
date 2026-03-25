@@ -4,6 +4,6 @@
 
 #include "slimeTools.h"
 
-void update_simulation(Tile grid[GRID_SIZE * GRID_SIZE]);
+void update_simulation_rules(CellularWorld &world);
 
 #endif

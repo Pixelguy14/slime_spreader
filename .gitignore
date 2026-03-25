@@ -1,3 +1,10 @@
+# Compiled binaries
 slime_spreader
-include/raylib/
-include/raygui/
+check_game
+libraylib.a
+
+# External libraries
+include/emsdk/
+
+# Distribution folders
+dist/
